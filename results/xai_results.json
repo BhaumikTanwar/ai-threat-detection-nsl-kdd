@@ -1,0 +1,589 @@
+{
+  "model": "XGBoost",
+  "n_features": 121,
+  "shap_seconds": 0.8,
+  "shap_global_top20": [
+    {
+      "feature": "src_bytes",
+      "mean_abs_shap": 3.27266
+    },
+    {
+      "feature": "dst_bytes",
+      "mean_abs_shap": 1.4079
+    },
+    {
+      "feature": "dst_host_srv_count",
+      "mean_abs_shap": 1.35763
+    },
+    {
+      "feature": "dst_host_rerror_rate",
+      "mean_abs_shap": 1.31079
+    },
+    {
+      "feature": "dst_host_same_src_port_rate",
+      "mean_abs_shap": 1.15145
+    },
+    {
+      "feature": "count",
+      "mean_abs_shap": 1.12554
+    },
+    {
+      "feature": "service_private",
+      "mean_abs_shap": 1.06209
+    },
+    {
+      "feature": "dst_host_same_srv_rate",
+      "mean_abs_shap": 0.69516
+    },
+    {
+      "feature": "dst_host_diff_srv_rate",
+      "mean_abs_shap": 0.6768
+    },
+    {
+      "feature": "dst_host_count",
+      "mean_abs_shap": 0.5698
+    },
+    {
+      "feature": "dst_host_srv_diff_host_rate",
+      "mean_abs_shap": 0.51487
+    },
+    {
+      "feature": "dst_host_serror_rate",
+      "mean_abs_shap": 0.51483
+    },
+    {
+      "feature": "protocol_type_icmp",
+      "mean_abs_shap": 0.49336
+    },
+    {
+      "feature": "duration",
+      "mean_abs_shap": 0.43079
+    },
+    {
+      "feature": "hot",
+      "mean_abs_shap": 0.41823
+    },
+    {
+      "feature": "service_http",
+      "mean_abs_shap": 0.38537
+    },
+    {
+      "feature": "dst_host_srv_rerror_rate",
+      "mean_abs_shap": 0.35789
+    },
+    {
+      "feature": "protocol_type_tcp",
+      "mean_abs_shap": 0.30674
+    },
+    {
+      "feature": "srv_count",
+      "mean_abs_shap": 0.2446
+    },
+    {
+      "feature": "dst_host_srv_serror_rate",
+      "mean_abs_shap": 0.21674
+    }
+  ],
+  "rank_correlation_shap_vs_gain": 0.9129,
+  "instances": {
+    "true_positive": {
+      "test_row": 1,
+      "true_label": "neptune",
+      "category": "DoS",
+      "predicted": 1,
+      "attack_probability": 1.0,
+      "is_unseen_attack_type": false,
+      "shap_top_features": [
+        {
+          "feature": "src_bytes",
+          "shap": 3.9999,
+          "standardised_value": -0.008
+        },
+        {
+          "feature": "service_private",
+          "shap": 3.9578,
+          "standardised_value": 2.183
+        },
+        {
+          "feature": "dst_host_rerror_rate",
+          "shap": 3.291,
+          "standardised_value": 2.874
+        },
+        {
+          "feature": "count",
+          "shap": 2.5937,
+          "standardised_value": 0.453
+        },
+        {
+          "feature": "dst_host_same_srv_rate",
+          "shap": 2.0935,
+          "standardised_value": -1.161
+        },
+        {
+          "feature": "dst_host_same_src_port_rate",
+          "shap": -1.586,
+          "standardised_value": -0.48
+        },
+        {
+          "feature": "dst_host_srv_count",
+          "shap": 1.2276,
+          "standardised_value": -1.036
+        },
+        {
+          "feature": "dst_bytes",
+          "shap": 1.0798,
+          "standardised_value": -0.005
+        }
+      ],
+      "lime_top_features": [
+        {
+          "condition": "service_private > -0.46",
+          "weight": 0.3564
+        },
+        {
+          "condition": "protocol_type_icmp <= -0.27",
+          "weight": -0.3156
+        },
+        {
+          "condition": "wrong_fragment <= -0.09",
+          "weight": -0.2676
+        },
+        {
+          "condition": "service_ecr_i <= -0.16",
+          "weight": -0.2618
+        },
+        {
+          "condition": "service_remote_job <= -0.02",
+          "weight": -0.2499
+        },
+        {
+          "condition": "service_tim_i <= -0.01",
+          "weight": 0.2456
+        },
+        {
+          "condition": "hot <= -0.10",
+          "weight": -0.1978
+        },
+        {
+          "condition": "service_X11 <= -0.02",
+          "weight": 0.0908
+        },
+        {
+          "condition": "service_http_2784 <= -0.00",
+          "weight": 0.0754
+        },
+        {
+          "condition": "flag_S3 <= -0.02",
+          "weight": 0.0707
+        }
+      ]
+    },
+    "false_negative": {
+      "test_row": 13657,
+      "true_label": "mscan",
+      "category": "Probe",
+      "predicted": 0,
+      "attack_probability": 0.4996,
+      "is_unseen_attack_type": true,
+      "shap_top_features": [
+        {
+          "feature": "src_bytes",
+          "shap": 4.0576,
+          "standardised_value": -0.008
+        },
+        {
+          "feature": "dst_host_rerror_rate",
+          "shap": 1.6467,
+          "standardised_value": 1.309
+        },
+        {
+          "feature": "dst_host_srv_rerror_rate",
+          "shap": -1.5793,
+          "standardised_value": 2.66
+        },
+        {
+          "feature": "dst_host_same_src_port_rate",
+          "shap": -1.3427,
+          "standardised_value": -0.48
+        },
+        {
+          "feature": "flag_RSTO",
+          "shap": -1.3314,
+          "standardised_value": 8.925
+        },
+        {
+          "feature": "dst_host_count",
+          "shap": 1.2943,
+          "standardised_value": 0.734
+        },
+        {
+          "feature": "dst_host_diff_srv_rate",
+          "shap": -1.1333,
+          "standardised_value": -0.28
+        },
+        {
+          "feature": "diff_srv_rate",
+          "shap": 0.8141,
+          "standardised_value": 5.196
+        }
+      ],
+      "lime_top_features": [
+        {
+          "condition": "service_private <= -0.46",
+          "weight": -0.3981
+        },
+        {
+          "condition": "land <= -0.01",
+          "weight": -0.3656
+        },
+        {
+          "condition": "service_pop_2 <= -0.02",
+          "weight": -0.2854
+        },
+        {
+          "condition": "service_ecr_i <= -0.16",
+          "weight": -0.2647
+        },
+        {
+          "condition": "protocol_type_icmp <= -0.27",
+          "weight": -0.2496
+        },
+        {
+          "condition": "wrong_fragment <= -0.09",
+          "weight": -0.245
+        },
+        {
+          "condition": "hot <= -0.10",
+          "weight": -0.2417
+        },
+        {
+          "condition": "-0.00 < dst_bytes <= -0.00",
+          "weight": 0.2108
+        },
+        {
+          "condition": "service_nntp <= -0.05",
+          "weight": -0.2093
+        },
+        {
+          "condition": "service_X11 <= -0.02",
+          "weight": 0.1863
+        }
+      ]
+    },
+    "false_positive": {
+      "test_row": 476,
+      "true_label": "normal",
+      "category": "Normal",
+      "predicted": 1,
+      "attack_probability": 1.0,
+      "is_unseen_attack_type": false,
+      "shap_top_features": [
+        {
+          "feature": "service_private",
+          "shap": 4.8412,
+          "standardised_value": 2.183
+        },
+        {
+          "feature": "dst_host_rerror_rate",
+          "shap": 4.8368,
+          "standardised_value": 2.711
+        },
+        {
+          "feature": "src_bytes",
+          "shap": 4.1723,
+          "standardised_value": -0.008
+        },
+        {
+          "feature": "count",
+          "shap": 1.954,
+          "standardised_value": 0.514
+        },
+        {
+          "feature": "dst_host_same_srv_rate",
+          "shap": 1.9444,
+          "standardised_value": -1.139
+        },
+        {
+          "feature": "dst_host_diff_srv_rate",
+          "shap": 1.7129,
+          "standardised_value": 2.313
+        },
+        {
+          "feature": "dst_host_same_src_port_rate",
+          "shap": 1.2505,
+          "standardised_value": 2.594
+        },
+        {
+          "feature": "dst_bytes",
+          "shap": 1.0348,
+          "standardised_value": -0.005
+        }
+      ],
+      "lime_top_features": [
+        {
+          "condition": "service_private > -0.46",
+          "weight": 0.357
+        },
+        {
+          "condition": "service_ecr_i <= -0.16",
+          "weight": -0.3082
+        },
+        {
+          "condition": "protocol_type_icmp <= -0.27",
+          "weight": -0.2763
+        },
+        {
+          "condition": "service_printer <= -0.02",
+          "weight": -0.2537
+        },
+        {
+          "condition": "service_rje <= -0.03",
+          "weight": 0.21
+        },
+        {
+          "condition": "hot <= -0.10",
+          "weight": -0.1935
+        },
+        {
+          "condition": "dst_host_same_srv_rate <= -1.05",
+          "weight": 0.1812
+        },
+        {
+          "condition": "flag_OTH <= -0.02",
+          "weight": 0.1609
+        },
+        {
+          "condition": "num_failed_logins <= -0.03",
+          "weight": 0.1254
+        },
+        {
+          "condition": "wrong_fragment <= -0.09",
+          "weight": -0.1247
+        }
+      ]
+    },
+    "novel_attack_detected": {
+      "test_row": 177,
+      "true_label": "saint",
+      "category": "Probe",
+      "predicted": 1,
+      "attack_probability": 1.0,
+      "is_unseen_attack_type": true,
+      "shap_top_features": [
+        {
+          "feature": "dst_host_rerror_rate",
+          "shap": 4.8493,
+          "standardised_value": 2.744
+        },
+        {
+          "feature": "src_bytes",
+          "shap": 4.1415,
+          "standardised_value": -0.008
+        },
+        {
+          "feature": "dst_host_diff_srv_rate",
+          "shap": 3.1385,
+          "standardised_value": 4.854
+        },
+        {
+          "feature": "count",
+          "shap": 2.4571,
+          "standardised_value": 3.143
+        },
+        {
+          "feature": "diff_srv_rate",
+          "shap": 1.9172,
+          "standardised_value": 5.196
+        },
+        {
+          "feature": "dst_host_same_srv_rate",
+          "shap": 1.5983,
+          "standardised_value": -1.161
+        },
+        {
+          "feature": "dst_host_srv_count",
+          "shap": 1.2038,
+          "standardised_value": -1.036
+        },
+        {
+          "feature": "dst_host_same_src_port_rate",
+          "shap": -1.038,
+          "standardised_value": -0.48
+        }
+      ],
+      "lime_top_features": [
+        {
+          "condition": "service_private <= -0.46",
+          "weight": -0.3768
+        },
+        {
+          "condition": "protocol_type_icmp <= -0.27",
+          "weight": -0.2559
+        },
+        {
+          "condition": "service_shell <= -0.02",
+          "weight": -0.2385
+        },
+        {
+          "condition": "num_compromised <= -0.01",
+          "weight": -0.2328
+        },
+        {
+          "condition": "service_ecr_i <= -0.16",
+          "weight": -0.2244
+        },
+        {
+          "condition": "hot <= -0.10",
+          "weight": -0.2093
+        },
+        {
+          "condition": "service_pop_2 <= -0.02",
+          "weight": -0.192
+        },
+        {
+          "condition": "service_aol <= -0.00",
+          "weight": 0.1899
+        },
+        {
+          "condition": "service_tim_i <= -0.01",
+          "weight": -0.1482
+        },
+        {
+          "condition": "service_printer <= -0.02",
+          "weight": 0.1028
+        }
+      ]
+    }
+  },
+  "lime_seconds": 7.7,
+  "xai_agreement": {
+    "true_positive": {
+      "shap_top8": [
+        "count",
+        "dst_bytes",
+        "dst_host_rerror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_same_srv_rate",
+        "dst_host_srv_count",
+        "service_private",
+        "src_bytes"
+      ],
+      "lime_features": [
+        "flag_S3",
+        "hot",
+        "protocol_type_icmp",
+        "service_X11",
+        "service_ecr_i",
+        "service_http",
+        "service_http_2784",
+        "service_private",
+        "service_remote_job",
+        "service_tim_i",
+        "wrong_fragment"
+      ],
+      "overlap": [
+        "service_private"
+      ],
+      "n_overlap": 1
+    },
+    "false_negative": {
+      "shap_top8": [
+        "diff_srv_rate",
+        "dst_host_count",
+        "dst_host_diff_srv_rate",
+        "dst_host_rerror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_srv_rerror_rate",
+        "flag_RSTO",
+        "src_bytes"
+      ],
+      "lime_features": [
+        "dst_bytes",
+        "hot",
+        "land",
+        "protocol_type_icmp",
+        "service_X11",
+        "service_ecr_i",
+        "service_nntp",
+        "service_pop_2",
+        "service_private",
+        "wrong_fragment"
+      ],
+      "overlap": [],
+      "n_overlap": 0
+    },
+    "false_positive": {
+      "shap_top8": [
+        "count",
+        "dst_bytes",
+        "dst_host_diff_srv_rate",
+        "dst_host_rerror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_same_srv_rate",
+        "service_private",
+        "src_bytes"
+      ],
+      "lime_features": [
+        "dst_host_same_srv_rate",
+        "flag_OTH",
+        "hot",
+        "num_failed_logins",
+        "protocol_type_icmp",
+        "same_srv_rate",
+        "service_ecr_i",
+        "service_printer",
+        "service_private",
+        "service_rje",
+        "wrong_fragment"
+      ],
+      "overlap": [
+        "dst_host_same_srv_rate",
+        "service_private"
+      ],
+      "n_overlap": 2
+    },
+    "novel_attack_detected": {
+      "shap_top8": [
+        "count",
+        "diff_srv_rate",
+        "dst_host_diff_srv_rate",
+        "dst_host_rerror_rate",
+        "dst_host_same_src_port_rate",
+        "dst_host_same_srv_rate",
+        "dst_host_srv_count",
+        "src_bytes"
+      ],
+      "lime_features": [
+        "hot",
+        "num_compromised",
+        "protocol_type_icmp",
+        "service_aol",
+        "service_ecr_i",
+        "service_pop_2",
+        "service_printer",
+        "service_private",
+        "service_shell",
+        "service_tim_i"
+      ],
+      "overlap": [],
+      "n_overlap": 0
+    }
+  },
+  "shap_vs_rule_features": {
+    "rule_based_features": [
+      "flag",
+      "serror_rate",
+      "count",
+      "protocol_type",
+      "service",
+      "src_bytes",
+      "wrong_fragment",
+      "land",
+      "dst_host_diff_srv_rate",
+      "rerror_rate",
+      "num_failed_logins",
+      "root_shell"
+    ],
+    "note": "overlap is reported in the report: features the expert rules key on versus the features SHAP shows the model actually uses"
+  }
+}

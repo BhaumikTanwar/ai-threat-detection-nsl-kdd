@@ -1,0 +1,97 @@
+{
+  "grid": [
+    {
+      "hidden": [
+        64,
+        32
+      ],
+      "dropout": 0.2,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "val_f1": 0.99531,
+      "val_loss": 0.01256,
+      "epochs_run": 25,
+      "seconds": 20.9
+    },
+    {
+      "hidden": [
+        128,
+        64,
+        32
+      ],
+      "dropout": 0.3,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "val_f1": 0.99487,
+      "val_loss": 0.01369,
+      "epochs_run": 25,
+      "seconds": 29.7
+    },
+    {
+      "hidden": [
+        128,
+        64,
+        32
+      ],
+      "dropout": 0.5,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "val_f1": 0.99411,
+      "val_loss": 0.01656,
+      "epochs_run": 25,
+      "seconds": 30.6
+    },
+    {
+      "hidden": [
+        256,
+        128,
+        64
+      ],
+      "dropout": 0.3,
+      "optimizer": "adam",
+      "lr": 0.001,
+      "val_f1": 0.99534,
+      "val_loss": 0.01219,
+      "epochs_run": 25,
+      "seconds": 39.1
+    },
+    {
+      "hidden": [
+        128,
+        64,
+        32
+      ],
+      "dropout": 0.3,
+      "optimizer": "rmsprop",
+      "lr": 0.001,
+      "val_f1": 0.99483,
+      "val_loss": 0.01497,
+      "epochs_run": 25,
+      "seconds": 29.5
+    },
+    {
+      "hidden": [
+        128,
+        64,
+        32
+      ],
+      "dropout": 0.3,
+      "optimizer": "sgd",
+      "lr": 0.01,
+      "val_f1": 0.99105,
+      "val_loss": 0.02037,
+      "epochs_run": 25,
+      "seconds": 26.9
+    }
+  ],
+  "best": {
+    "hidden": [
+      256,
+      128,
+      64
+    ],
+    "dropout": 0.3,
+    "optimizer": "adam",
+    "lr": 0.001
+  }
+}

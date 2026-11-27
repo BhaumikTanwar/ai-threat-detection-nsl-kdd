@@ -1,0 +1,383 @@
+{
+  "results": [
+    {
+      "model": "Signature-based",
+      "train_metrics": {
+        "accuracy": 0.9716367793098521,
+        "precision": 1.0,
+        "recall": 0.9390585024731366,
+        "f1": 0.9685716044930379,
+        "tn": 67343,
+        "fp": 0,
+        "fn": 3573,
+        "tp": 55057,
+        "fpr": 0.0,
+        "fnr": 0.060941497526863384
+      },
+      "accuracy": 0.7091909155429382,
+      "precision": 0.8980342422320863,
+      "recall": 0.5517805657289799,
+      "f1": 0.6835601892074524,
+      "tn": 8907,
+      "fp": 804,
+      "fn": 5752,
+      "tp": 7081,
+      "fpr": 0.08279270929873339,
+      "fnr": 0.44821943427102,
+      "recall_by_category": {
+        "DoS": 0.716,
+        "Probe": 0.5754,
+        "R2L": 0.1249,
+        "U2R": 0.02
+      },
+      "recall_unseen_attacks": 0.1976,
+      "recall_known_attacks": 0.698,
+      "build_seconds": 2.7,
+      "n_attack_signatures": 567,
+      "n_normal_signatures": 573,
+      "n_unambiguous_attack_signatures": 503,
+      "n_discarded_ambiguous": 64
+    },
+    {
+      "model": "Rule-based",
+      "train_metrics": {
+        "accuracy": 0.9070276964111357,
+        "precision": 0.9126328009568705,
+        "recall": 0.8849565069077264,
+        "f1": 0.8985815971320206,
+        "tn": 62376,
+        "fp": 4967,
+        "fn": 6745,
+        "tp": 51885,
+        "fpr": 0.07375673789406471,
+        "fnr": 0.11504349309227357
+      },
+      "accuracy": 0.7791430092264017,
+      "precision": 0.9692877629063098,
+      "recall": 0.6320423907114471,
+      "f1": 0.765152587142116,
+      "tn": 9454,
+      "fp": 257,
+      "fn": 4722,
+      "tp": 8111,
+      "fpr": 0.026464833693749357,
+      "fnr": 0.3679576092885529,
+      "recall_by_category": {
+        "DoS": 0.7596,
+        "Probe": 0.7493,
+        "R2L": 0.1801,
+        "U2R": 0.68
+      },
+      "recall_unseen_attacks": 0.4536,
+      "recall_known_attacks": 0.7057,
+      "n_rules": 12,
+      "apply_seconds_train": 0.17,
+      "apply_seconds_test": 0.06,
+      "predict_us_per_record": 2.9
+    },
+    {
+      "model": "Signature+Rules",
+      "train_metrics": {
+        "accuracy": 0.93943146547276,
+        "precision": 0.918485574556077,
+        "recall": 0.9545795667746887,
+        "f1": 0.9361848047907397,
+        "tn": 62376,
+        "fp": 4967,
+        "fn": 2663,
+        "tp": 55967,
+        "fpr": 0.07375673789406471,
+        "fnr": 0.04542043322531127
+      },
+      "accuracy": 0.7916075230660042,
+      "precision": 0.9057356608478803,
+      "recall": 0.7075508454765059,
+      "f1": 0.7944702073672237,
+      "tn": 8766,
+      "fp": 945,
+      "fn": 3753,
+      "tp": 9080,
+      "fpr": 0.09731232622798888,
+      "fnr": 0.2924491545234941,
+      "recall_by_category": {
+        "DoS": 0.8113,
+        "Probe": 0.8513,
+        "R2L": 0.3021,
+        "U2R": 0.68
+      },
+      "recall_unseen_attacks": 0.5747,
+      "recall_known_attacks": 0.7624
+    }
+  ],
+  "rules": [
+    {
+      "rule": "R01-syn-flood",
+      "description": "TCP half-open flood: connection state S0/S1/S2/S3 with >80% SYN errors on the host and a burst of >=20 connections in the 2-second window (neptune / SYN flood)."
+    },
+    {
+      "rule": "R02-icmp-flood",
+      "description": "ICMP echo-reply flood: protocol icmp on service ecr_i with a large, uniform payload and a saturated connection window (smurf)."
+    },
+    {
+      "rule": "R03-malformed-fragment",
+      "description": "Malformed IP fragmentation \u2014 any non-zero wrong_fragment counter (teardrop, ping-of-death)."
+    },
+    {
+      "rule": "R04-land",
+      "description": "LAND attack: source address and port identical to destination."
+    },
+    {
+      "rule": "R05-port-sweep",
+      "description": "Horizontal/vertical scan: >70% of the host's recent connections hit different services while few hit the same one (satan, portsweep, nmap)."
+    },
+    {
+      "rule": "R06-rejected-scan",
+      "description": "Rejected-connection sweep: REJ/RSTO state with >80% rejection rate across the host window."
+    },
+    {
+      "rule": "R07-service-sweep",
+      "description": "Single-service sweep across many hosts: >70% of connections to the same service land on different destination hosts (ipsweep)."
+    },
+    {
+      "rule": "R08-brute-force-login",
+      "description": "Credential brute force: one or more failed logins on the connection (guess_passwd, ftp brute force)."
+    },
+    {
+      "rule": "R09-privilege-escalation",
+      "description": "Privilege escalation: a root shell was obtained or su was attempted (buffer_overflow, rootkit, loadmodule)."
+    },
+    {
+      "rule": "R10-shell-spawn",
+      "description": "Shell spawned or many root operations inside a session (U2R follow-up)."
+    },
+    {
+      "rule": "R11-suspicious-file-activity",
+      "description": "Unusual file activity: file creations plus accesses to sensitive files within a single session (warezmaster, multihop)."
+    },
+    {
+      "rule": "R12-guest-and-hot",
+      "description": "Anonymous/guest login combined with >2 'hot' indicators (warezclient, anonymous FTP abuse)."
+    }
+  ],
+  "per_rule_test": [
+    {
+      "rule": "R01-syn-flood",
+      "description": "TCP half-open flood: connection state S0/S1/S2/S3 with >80% SYN errors on the host and a burst of >=20 connections in the 2-second window (neptune / SYN flood).",
+      "fired": 1595,
+      "true_positives": 1595,
+      "false_positives": 0,
+      "precision": 1.0,
+      "share_of_attacks_caught": 0.1243
+    },
+    {
+      "rule": "R02-icmp-flood",
+      "description": "ICMP echo-reply flood: protocol icmp on service ecr_i with a large, uniform payload and a saturated connection window (smurf).",
+      "fired": 433,
+      "true_positives": 433,
+      "false_positives": 0,
+      "precision": 1.0,
+      "share_of_attacks_caught": 0.0337
+    },
+    {
+      "rule": "R03-malformed-fragment",
+      "description": "Malformed IP fragmentation \u2014 any non-zero wrong_fragment counter (teardrop, ping-of-death).",
+      "fired": 100,
+      "true_positives": 48,
+      "false_positives": 52,
+      "precision": 0.48,
+      "share_of_attacks_caught": 0.0037
+    },
+    {
+      "rule": "R04-land",
+      "description": "LAND attack: source address and port identical to destination.",
+      "fired": 7,
+      "true_positives": 7,
+      "false_positives": 0,
+      "precision": 1.0,
+      "share_of_attacks_caught": 0.0005
+    },
+    {
+      "rule": "R05-port-sweep",
+      "description": "Horizontal/vertical scan: >70% of the host's recent connections hit different services while few hit the same one (satan, portsweep, nmap).",
+      "fired": 1001,
+      "true_positives": 950,
+      "false_positives": 51,
+      "precision": 0.9491,
+      "share_of_attacks_caught": 0.074
+    },
+    {
+      "rule": "R06-rejected-scan",
+      "description": "Rejected-connection sweep: REJ/RSTO state with >80% rejection rate across the host window.",
+      "fired": 5032,
+      "true_positives": 4953,
+      "false_positives": 79,
+      "precision": 0.9843,
+      "share_of_attacks_caught": 0.386
+    },
+    {
+      "rule": "R07-service-sweep",
+      "description": "Single-service sweep across many hosts: >70% of connections to the same service land on different destination hosts (ipsweep).",
+      "fired": 548,
+      "true_positives": 520,
+      "false_positives": 28,
+      "precision": 0.9489,
+      "share_of_attacks_caught": 0.0405
+    },
+    {
+      "rule": "R08-brute-force-login",
+      "description": "Credential brute force: one or more failed logins on the connection (guess_passwd, ftp brute force).",
+      "fired": 478,
+      "true_positives": 473,
+      "false_positives": 5,
+      "precision": 0.9895,
+      "share_of_attacks_caught": 0.0369
+    },
+    {
+      "rule": "R09-privilege-escalation",
+      "description": "Privilege escalation: a root shell was obtained or su was attempted (buffer_overflow, rootkit, loadmodule).",
+      "fired": 56,
+      "true_positives": 37,
+      "false_positives": 19,
+      "precision": 0.6607,
+      "share_of_attacks_caught": 0.0029
+    },
+    {
+      "rule": "R10-shell-spawn",
+      "description": "Shell spawned or many root operations inside a session (U2R follow-up).",
+      "fired": 29,
+      "true_positives": 25,
+      "false_positives": 4,
+      "precision": 0.8621,
+      "share_of_attacks_caught": 0.0019
+    },
+    {
+      "rule": "R11-suspicious-file-activity",
+      "description": "Unusual file activity: file creations plus accesses to sensitive files within a single session (warezmaster, multihop).",
+      "fired": 17,
+      "true_positives": 15,
+      "false_positives": 2,
+      "precision": 0.8824,
+      "share_of_attacks_caught": 0.0012
+    },
+    {
+      "rule": "R12-guest-and-hot",
+      "description": "Anonymous/guest login combined with >2 'hot' indicators (warezclient, anonymous FTP abuse).",
+      "fired": 42,
+      "true_positives": 0,
+      "false_positives": 42,
+      "precision": 0.0,
+      "share_of_attacks_caught": 0.0
+    }
+  ],
+  "per_rule_train": [
+    {
+      "rule": "R01-syn-flood",
+      "description": "TCP half-open flood: connection state S0/S1/S2/S3 with >80% SYN errors on the host and a burst of >=20 connections in the 2-second window (neptune / SYN flood).",
+      "fired": 32767,
+      "true_positives": 32767,
+      "false_positives": 0,
+      "precision": 1.0,
+      "share_of_attacks_caught": 0.5589
+    },
+    {
+      "rule": "R02-icmp-flood",
+      "description": "ICMP echo-reply flood: protocol icmp on service ecr_i with a large, uniform payload and a saturated connection window (smurf).",
+      "fired": 1787,
+      "true_positives": 1787,
+      "false_positives": 0,
+      "precision": 1.0,
+      "share_of_attacks_caught": 0.0305
+    },
+    {
+      "rule": "R03-malformed-fragment",
+      "description": "Malformed IP fragmentation \u2014 any non-zero wrong_fragment counter (teardrop, ping-of-death).",
+      "fired": 1090,
+      "true_positives": 1090,
+      "false_positives": 0,
+      "precision": 1.0,
+      "share_of_attacks_caught": 0.0186
+    },
+    {
+      "rule": "R04-land",
+      "description": "LAND attack: source address and port identical to destination.",
+      "fired": 25,
+      "true_positives": 18,
+      "false_positives": 7,
+      "precision": 0.72,
+      "share_of_attacks_caught": 0.0003
+    },
+    {
+      "rule": "R05-port-sweep",
+      "description": "Horizontal/vertical scan: >70% of the host's recent connections hit different services while few hit the same one (satan, portsweep, nmap).",
+      "fired": 4100,
+      "true_positives": 3482,
+      "false_positives": 618,
+      "precision": 0.8493,
+      "share_of_attacks_caught": 0.0594
+    },
+    {
+      "rule": "R06-rejected-scan",
+      "description": "Rejected-connection sweep: REJ/RSTO state with >80% rejection rate across the host window.",
+      "fired": 14730,
+      "true_positives": 11893,
+      "false_positives": 2837,
+      "precision": 0.8074,
+      "share_of_attacks_caught": 0.2028
+    },
+    {
+      "rule": "R07-service-sweep",
+      "description": "Single-service sweep across many hosts: >70% of connections to the same service land on different destination hosts (ipsweep).",
+      "fired": 3392,
+      "true_positives": 3247,
+      "false_positives": 145,
+      "precision": 0.9573,
+      "share_of_attacks_caught": 0.0554
+    },
+    {
+      "rule": "R08-brute-force-login",
+      "description": "Credential brute force: one or more failed logins on the connection (guess_passwd, ftp brute force).",
+      "fired": 122,
+      "true_positives": 54,
+      "false_positives": 68,
+      "precision": 0.4426,
+      "share_of_attacks_caught": 0.0009
+    },
+    {
+      "rule": "R09-privilege-escalation",
+      "description": "Privilege escalation: a root shell was obtained or su was attempted (buffer_overflow, rootkit, loadmodule).",
+      "fired": 181,
+      "true_positives": 33,
+      "false_positives": 148,
+      "precision": 0.1823,
+      "share_of_attacks_caught": 0.0006
+    },
+    {
+      "rule": "R10-shell-spawn",
+      "description": "Shell spawned or many root operations inside a session (U2R follow-up).",
+      "fired": 345,
+      "true_positives": 11,
+      "false_positives": 334,
+      "precision": 0.0319,
+      "share_of_attacks_caught": 0.0002
+    },
+    {
+      "rule": "R11-suspicious-file-activity",
+      "description": "Unusual file activity: file creations plus accesses to sensitive files within a single session (warezmaster, multihop).",
+      "fired": 122,
+      "true_positives": 9,
+      "false_positives": 113,
+      "precision": 0.0738,
+      "share_of_attacks_caught": 0.0002
+    },
+    {
+      "rule": "R12-guest-and-hot",
+      "description": "Anonymous/guest login combined with >2 'hot' indicators (warezclient, anonymous FTP abuse).",
+      "fired": 1168,
+      "true_positives": 307,
+      "false_positives": 861,
+      "precision": 0.2628,
+      "share_of_attacks_caught": 0.0052
+    }
+  ],
+  "signature_fingerprint": "protocol|service|flag|log4(src_bytes)|log4(dst_bytes)|serror>0.5|rerror>0.5|same_srv>0.5|logged_in"
+}

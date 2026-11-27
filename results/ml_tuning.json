@@ -1,0 +1,95 @@
+[
+  {
+    "model": "LogisticRegression",
+    "subset": "full",
+    "n_features": 121,
+    "search": "grid",
+    "cv_folds": 5,
+    "tuning_rows": 100778,
+    "candidates": 12,
+    "total_fits": 60,
+    "best_params": {
+      "C": 10.0,
+      "class_weight": "balanced",
+      "l1_ratio": 0.0,
+      "solver": "lbfgs"
+    },
+    "best_cv_f1": 0.97357,
+    "search_seconds": 101.7
+  },
+  {
+    "model": "DecisionTree",
+    "subset": "full",
+    "n_features": 121,
+    "search": "grid",
+    "cv_folds": 5,
+    "tuning_rows": 100778,
+    "candidates": 48,
+    "total_fits": 240,
+    "best_params": {
+      "class_weight": null,
+      "criterion": "gini",
+      "max_depth": null,
+      "min_samples_leaf": 1
+    },
+    "best_cv_f1": 0.99805,
+    "search_seconds": 69.9
+  },
+  {
+    "model": "KNN",
+    "subset": "full",
+    "n_features": 121,
+    "search": "grid",
+    "cv_folds": 3,
+    "tuning_rows": 25000,
+    "candidates": 20,
+    "total_fits": 60,
+    "best_params": {
+      "n_neighbors": 1,
+      "p": 1,
+      "weights": "uniform"
+    },
+    "best_cv_f1": 0.99487,
+    "search_seconds": 50.2
+  },
+  {
+    "model": "RandomForest",
+    "subset": "full",
+    "n_features": 121,
+    "search": "grid",
+    "cv_folds": 3,
+    "tuning_rows": 100778,
+    "candidates": 32,
+    "total_fits": 96,
+    "best_params": {
+      "class_weight": null,
+      "max_depth": null,
+      "max_features": 0.3,
+      "min_samples_leaf": 1,
+      "n_estimators": 300
+    },
+    "best_cv_f1": 0.99875,
+    "search_seconds": 656.8
+  },
+  {
+    "model": "XGBoost",
+    "subset": "full",
+    "n_features": 121,
+    "search": "random",
+    "cv_folds": 3,
+    "tuning_rows": 100778,
+    "candidates": 25,
+    "total_fits": 75,
+    "best_params": {
+      "subsample": 1.0,
+      "reg_lambda": 1.0,
+      "n_estimators": 400,
+      "min_child_weight": 1,
+      "max_depth": 4,
+      "learning_rate": 0.3,
+      "colsample_bytree": 0.8
+    },
+    "best_cv_f1": 0.99887,
+    "search_seconds": 144.1
+  }
+]

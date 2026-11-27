@@ -1,0 +1,101 @@
+{
+  "redundant_pairs": [
+    {
+      "f1": "num_compromised",
+      "f2": "num_root",
+      "abs_corr": 0.999
+    },
+    {
+      "f1": "serror_rate",
+      "f2": "srv_serror_rate",
+      "abs_corr": 0.993
+    },
+    {
+      "f1": "rerror_rate",
+      "f2": "srv_rerror_rate",
+      "abs_corr": 0.989
+    },
+    {
+      "f1": "srv_serror_rate",
+      "f2": "dst_host_srv_serror_rate",
+      "abs_corr": 0.986
+    },
+    {
+      "f1": "dst_host_serror_rate",
+      "f2": "dst_host_srv_serror_rate",
+      "abs_corr": 0.985
+    },
+    {
+      "f1": "serror_rate",
+      "f2": "dst_host_srv_serror_rate",
+      "abs_corr": 0.981
+    },
+    {
+      "f1": "serror_rate",
+      "f2": "dst_host_serror_rate",
+      "abs_corr": 0.979
+    },
+    {
+      "f1": "srv_serror_rate",
+      "f2": "dst_host_serror_rate",
+      "abs_corr": 0.978
+    },
+    {
+      "f1": "srv_rerror_rate",
+      "f2": "dst_host_srv_rerror_rate",
+      "abs_corr": 0.97
+    },
+    {
+      "f1": "rerror_rate",
+      "f2": "dst_host_srv_rerror_rate",
+      "abs_corr": 0.964
+    },
+    {
+      "f1": "rerror_rate",
+      "f2": "dst_host_rerror_rate",
+      "abs_corr": 0.927
+    },
+    {
+      "f1": "dst_host_rerror_rate",
+      "f2": "dst_host_srv_rerror_rate",
+      "abs_corr": 0.925
+    },
+    {
+      "f1": "srv_rerror_rate",
+      "f2": "dst_host_rerror_rate",
+      "abs_corr": 0.918
+    },
+    {
+      "f1": "dst_host_srv_count",
+      "f2": "dst_host_same_srv_rate",
+      "abs_corr": 0.897
+    },
+    {
+      "f1": "hot",
+      "f2": "is_guest_login",
+      "abs_corr": 0.86
+    }
+  ],
+  "target_correlation_top20": {
+    "same_srv_rate": -0.7519,
+    "dst_host_srv_count": -0.7225,
+    "dst_host_same_srv_rate": -0.6938,
+    "logged_in": -0.6902,
+    "dst_host_srv_serror_rate": 0.655,
+    "dst_host_serror_rate": 0.6518,
+    "serror_rate": 0.6507,
+    "srv_serror_rate": 0.6483,
+    "count": 0.5764,
+    "dst_host_count": 0.3751,
+    "srv_rerror_rate": 0.2535,
+    "dst_host_srv_rerror_rate": 0.2534,
+    "rerror_rate": 0.2534,
+    "dst_host_rerror_rate": 0.2526,
+    "dst_host_diff_srv_rate": 0.2429,
+    "diff_srv_rate": 0.2037,
+    "srv_diff_host_rate": -0.1194,
+    "wrong_fragment": 0.0959,
+    "dst_host_same_src_port_rate": 0.0924,
+    "dst_host_srv_diff_host_rate": 0.0623
+  }
+}

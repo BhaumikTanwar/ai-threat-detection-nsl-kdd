@@ -1,0 +1,702 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Capstone Report</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: "Segoe UI", "Calibri", Arial, sans-serif;
+  font-size: 10.5pt; line-height: 1.5; color: #15202b; margin: 0;
+  text-align: justify;
+}
+h1, h2, h3, h4 { color: #0b2545; line-height: 1.25; text-align: left; }
+h1 { font-size: 20pt; border-bottom: 2.5px solid #0b2545; padding-bottom: 5px;
+     margin-top: 24px; page-break-before: always; }
+h1.nobreak, h1:first-of-type { page-break-before: avoid; }
+h2 { font-size: 14pt; margin-top: 20px; border-bottom: 1px solid #c8d4e3;
+     padding-bottom: 3px; }
+h3 { font-size: 11.8pt; margin-top: 15px; color: #1d4e89; }
+h4 { font-size: 10.8pt; margin-top: 12px; color: #33587d; font-style: italic; }
+p { margin: 7px 0; }
+code { font-family: "Cascadia Mono", Consolas, monospace; font-size: 9pt;
+       background: #eef2f7; padding: 1px 4px; border-radius: 3px; }
+pre { background: #f6f8fa; border: 1px solid #d7dee8; border-left: 4px solid #1d4e89;
+      border-radius: 4px; padding: 9px 11px; font-size: 8.3pt; line-height: 1.38;
+      overflow-x: auto; page-break-inside: avoid; white-space: pre-wrap;
+      text-align: left; }
+pre code { background: none; padding: 0; font-size: 8.3pt; }
+table { border-collapse: collapse; width: 100%; margin: 11px 0; font-size: 8.7pt;
+        page-break-inside: avoid; }
+th { background: #0b2545; color: #fff; padding: 5px 7px; text-align: left;
+     font-weight: 600; }
+td { padding: 4px 7px; border-bottom: 1px solid #dde4ec; }
+tr:nth-child(even) td { background: #f5f8fb; }
+img { max-width: 100%; display: block; margin: 12px auto 4px auto;
+      page-break-inside: avoid; border: 1px solid #e2e8f0; border-radius: 3px; }
+blockquote { border-left: 4px solid #1d4e89; background: #f2f6fb; margin: 11px 0;
+             padding: 8px 14px; font-size: 9.6pt; }
+blockquote p { margin: 4px 0; }
+ul, ol { margin: 7px 0 7px 20px; padding-left: 8px; }
+li { margin: 3px 0; }
+hr { border: none; border-top: 1px solid #c8d4e3; margin: 18px 0; }
+.caption { text-align: center; font-size: 8.8pt; color: #5b6b7d;
+           font-style: italic; margin: 0 0 14px 0; page-break-before: avoid; }
+.title-page { text-align: center; page-break-after: always; padding-top: 24mm; }
+.title-page h1 { border: none; font-size: 24pt; page-break-before: avoid;
+                 margin-bottom: 4px; text-align: center; }
+.title-page .sub { font-size: 13pt; color: #1d4e89; margin-bottom: 26px; }
+.title-page .meta { font-size: 10.5pt; line-height: 1.95; margin-top: 22px; }
+.title-page .team { margin: 0 auto 10px auto; max-width: 92mm; }
+.title-page .team table { font-size: 10.5pt; margin: 6px auto 0 auto; }
+.title-page .team th { text-align: left; }
+.title-page .team td { text-align: left; }
+.title-page .team td:last-child, .title-page .team th:last-child { text-align: right; }
+.title-page .team p { font-size: 11pt; letter-spacing: 1px; color: #1d4e89;
+                      text-transform: uppercase; margin: 0; }
+.toc { page-break-after: always; }
+.toc ol { font-size: 10.3pt; }
+.keyfinding { background: #eaf4ea; border-left: 4px solid #2e7d32;
+              padding: 9px 13px; margin: 12px 0; font-size: 9.8pt; }
+.warn { background: #fdf0ef; border-left: 4px solid #c44e52;
+        padding: 9px 13px; margin: 12px 0; font-size: 9.8pt; }
+.small { font-size: 9pt; color: #5b6b7d; }
+</style></head><body><div class="title-page">
+<h1 id="study-guide">Study Guide</h1>
+<div class="sub">
+<p>Everything you need to explain this project — in simple English</p>
+</div>
+<div class="team">
+<p><strong>Project team</strong></p>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Roll Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bhaumik</td>
+<td>2301730058</td>
+</tr>
+<tr>
+<td>Prachi</td>
+<td>2301730028</td>
+</tr>
+<tr>
+<td>Aditya Pandey</td>
+<td>2301730041</td>
+</tr>
+<tr>
+<td>Sanyogita Sharma</td>
+<td>2301730014</td>
+</tr>
+<tr>
+<td>Jagdish Barik</td>
+<td>2301730063</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="meta">
+<p><strong>Project:</strong> Comparative Analysis of Traditional and AI-Driven Threat Detection</p>
+<p><strong>Course:</strong> AI in Cybersecurity</p>
+<p><strong>For:</strong> Viva preparation and presentation</p>
+</div>
+<div class="small">
+<p>Read Part 1 and Part 7. If you only have 20 minutes, read Part 2 and Part 7.</p>
+</div>
+</div>
+<h1 id="part-1-what-this-project-is-in-60-seconds">Part 1. What this project is, in 60 seconds</h1>
+<p>A <strong>firewall or antivirus</strong> usually spots attacks by matching them against a
+list of known-bad patterns. This is called <strong>signature-based detection</strong>. It
+works well, but it can only catch attacks someone has already seen and written
+down. A brand-new attack walks straight through.</p>
+<p>People say <strong>AI fixes this</strong> — that a machine learning model learns what an
+attack <em>behaves</em> like, so it can catch new attacks it has never seen.</p>
+<p><strong>This project tests whether that is actually true.</strong></p>
+<p>We took one dataset of network connections and built <strong>12 different detectors</strong>
+on it:</p>
+<ul>
+<li><strong>3 traditional</strong> ones (pattern matching and hand-written rules)</li>
+<li><strong>5 machine learning</strong> ones (Decision Tree, Random Forest, XGBoost, KNN, Logistic Regression)</li>
+<li><strong>4 deep learning</strong> ones (neural networks)</li>
+</ul>
+<p>Then we tested all 12 on the exact same test data and compared them on accuracy,
+false alarms, missed attacks, speed, and whether a human can understand their
+decisions.</p>
+<hr />
+<h2 id="the-one-sentence-to-remember">The one sentence to remember</h2>
+<blockquote>
+<p><strong>On attacks the models had never seen before, 12 hand-written rules beat
+every single AI model — including a fully tuned XGBoost.</strong></p>
+</blockquote>
+<p>That is the finding. Everything else in the project is evidence for it.</p>
+<h1 id="part-2-the-6-things-you-must-be-able-to-say">Part 2. The 6 things you must be able to say</h1>
+<p>Learn these six. If you can say these, you can handle the viva.</p>
+<h3 id="1-the-ai-models-looked-amazing-in-testing-but-got-much-worse-in-the-real-test">1. The AI models looked amazing in testing but got much worse in the real test</h3>
+<p>XGBoost scored <strong>0.9989 F1</strong> during cross-validation. On the real test file it
+scored <strong>0.7815</strong>. That is a drop of <strong>0.22</strong>.</p>
+<p><strong>Why:</strong> cross-validation tested it on the <em>same kind</em> of data it learned from.
+The real test file contains 17 attack types the model had never seen.</p>
+<h3 id="2-hand-written-rules-beat-the-ai-on-new-attacks">2. Hand-written rules beat the AI on new attacks</h3>
+<table>
+<thead>
+<tr>
+<th>Detector</th>
+<th>Caught how many <em>new</em> attack types?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>12 hand-written rules + signatures</strong></td>
+<td><strong>57.5%</strong></td>
+</tr>
+<tr>
+<td>KNN</td>
+<td>48.3%</td>
+</tr>
+<tr>
+<td>Decision Tree</td>
+<td>43.6%</td>
+</tr>
+<tr>
+<td>XGBoost (best AI model)</td>
+<td>36.0%</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>35.0%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why:</strong> the rules describe <em>how an attack works</em> ("lots of half-opened
+connections = SYN flood"). Any new tool doing the same thing gets caught. The AI
+models learned what the 22 specific training attacks looked like, and a new
+attack does not look like those.</p>
+<h3 id="3-the-strongest-models-were-the-worst-at-new-attacks">3. The strongest models were the worst at new attacks</h3>
+<p>XGBoost and Random Forest were the <strong>best</strong> on familiar data and the <strong>worst</strong>
+on new attacks.</p>
+<p><strong>Why:</strong> they are powerful enough to draw a very tight boundary around exactly
+the attacks they were shown. A tight boundary does not stretch to cover
+something new. Simpler models drew a looser boundary that happened to stretch
+further.</p>
+<p>This is the <strong>bias–variance trade-off</strong>, showing up as a security problem.</p>
+<h3 id="4-for-rare-attacks-human-knowledge-beat-the-data">4. For rare attacks, human knowledge beat the data</h3>
+<p><strong>U2R attacks</strong> (where someone becomes the root/admin user) — there were only
+<strong>52 examples</strong> in the training data.</p>
+<table>
+<thead>
+<tr>
+<th>Detector</th>
+<th>Caught U2R attacks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hand-written rules</td>
+<td><strong>68%</strong></td>
+</tr>
+<tr>
+<td>Decision Tree</td>
+<td>66%</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td><strong>10%</strong></td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>8.5%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why:</strong> a rule can simply say "if a root shell was opened, that is an attack."
+An AI model with only 52 examples learns that guessing "not an attack" is almost
+always right, so it stops predicting U2R at all.</p>
+<p><strong>Lesson:</strong> when you have almost no data, expert knowledge wins.</p>
+<h3 id="5-tuning-the-model-made-it-worse">5. Tuning the model made it worse</h3>
+<p>We ran a hyperparameter search on XGBoost. It raised the cross-validation score
+to the best of all models (0.99887) — and the <strong>real test score went down</strong> by
+0.0108.</p>
+<p><strong>Why:</strong> the search optimised for the training data's pattern. That optimisation
+did not transfer to the test data, which is different.</p>
+<h3 id="6-the-models-are-not-confused-they-are-too-cautious">6. The models are not confused — they are too cautious</h3>
+<p>Look at the pattern in every AI model:</p>
+<ul>
+<li><strong>Precision is high</strong> (0.92–0.97) — when they say "attack", they are right.</li>
+<li><strong>Recall is low</strong> (0.63–0.69) — they miss a third of all attacks.</li>
+</ul>
+<p><strong>Why:</strong> when a model sees traffic it does not recognise, it labels it
+"normal" and lets it through. For a security system this is <strong>the worst
+possible way to fail.</strong></p>
+<h1 id="part-3-the-dataset-in-plain-words">Part 3. The dataset, in plain words</h1>
+<p><strong>Name:</strong> NSL-KDD. Free, public, from the University of New Brunswick, Canada.</p>
+<p>Each row is <strong>one completed network connection</strong>, summarised into 41 numbers and
+labels — how long it lasted, how many bytes went each way, which service it hit,
+whether the login succeeded, how many connections hit that host recently, and so
+on. Each row is labelled <strong>normal</strong> or with an attack name.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Number</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Training rows</td>
+<td>125,973</td>
+</tr>
+<tr>
+<td>Test rows</td>
+<td>22,544</td>
+</tr>
+<tr>
+<td>Original features</td>
+<td>41</td>
+</tr>
+<tr>
+<td>Features after encoding</td>
+<td>121</td>
+</tr>
+<tr>
+<td>Attack types in training</td>
+<td>22</td>
+</tr>
+<tr>
+<td>Attack types in test</td>
+<td><strong>37</strong></td>
+</tr>
+<tr>
+<td><strong>Attack types in test that are NOT in training</strong></td>
+<td><strong>17</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="why-we-chose-this-dataset-you-will-be-asked-this">Why we chose this dataset (you WILL be asked this)</h2>
+<p><strong>Three reasons:</strong></p>
+<ol>
+<li><strong>We could write human rules on it.</strong> Its columns have real meanings —
+   <code>flag</code>, <code>num_failed_logins</code>, <code>root_shell</code>. On a dataset of anonymous numbers
+   you cannot write a rule, so the whole comparison would be impossible.</li>
+<li><strong>It has a built-in test for new attacks.</strong> The test file deliberately
+   contains 17 attack types that are not in training — <strong>3,750 records, 29.2% of
+   all test attacks.</strong> Almost no other public dataset gives you this.</li>
+<li><strong>It fixed the problems of the older KDD'99 dataset</strong>, which had huge amounts
+   of duplicate rows. We checked and found <strong>0 duplicates</strong>.</li>
+</ol>
+<p><strong>Its weakness (admit this honestly):</strong> the traffic is from 1998. The specific
+attacks are old. But since all 12 detectors see the same data, the <em>comparison</em>
+between them is still valid. The absolute numbers would differ on a modern
+network.</p>
+<h2 id="the-four-attack-types">The four attack types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>What it means</th>
+<th>Training examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DoS</strong></td>
+<td>Flood a server so real users cannot use it</td>
+<td>45,927</td>
+</tr>
+<tr>
+<td><strong>Probe</strong></td>
+<td>Scan a network to find targets</td>
+<td>11,656</td>
+</tr>
+<tr>
+<td><strong>R2L</strong></td>
+<td>Break in from outside (e.g. guess a password)</td>
+<td>995</td>
+</tr>
+<tr>
+<td><strong>U2R</strong></td>
+<td>Already inside, become the admin</td>
+<td><strong>52</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Notice the imbalance — <strong>U2R is 1,295 times rarer than normal traffic.</strong> This is
+why accuracy alone is a useless measure here.</p>
+<h1 id="part-4-what-we-actually-built">Part 4. What we actually built</h1>
+<h2 id="step-1-clean-the-data">Step 1 — Clean the data</h2>
+<ul>
+<li>Dropped the <code>difficulty</code> column (it leaks the answer — it records how many old
+  classifiers got that row right)</li>
+<li>Checked for duplicates → found 0</li>
+<li>Checked for missing values → found 0</li>
+<li>Dropped <code>num_outbound_cmds</code> (it was 0 in every single row — useless)</li>
+<li>Turned the 3 text columns into numbers using <strong>one-hot encoding</strong> (41 → 121 columns)</li>
+<li>Scaled all numbers to the same range using <strong>StandardScaler</strong></li>
+</ul>
+<p><strong>Important:</strong> the scaler was fitted on training data only. If you fit it on test
+data too, that is <strong>data leakage</strong> and the results are invalid.</p>
+<h2 id="step-2-pick-the-important-features">Step 2 — Pick the important features</h2>
+<p>We used <strong>6 methods</strong> in 3 families:</p>
+<table>
+<thead>
+<tr>
+<th>Family</th>
+<th>Methods</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Filter</strong> (look at each feature alone)</td>
+<td>Correlation, Chi-Square, Mutual Information</td>
+</tr>
+<tr>
+<td><strong>Wrapper</strong> (test features inside a model)</td>
+<td>RFE</td>
+</tr>
+<tr>
+<td><strong>Embedded</strong> (the model picks while training)</td>
+<td>L1 Lasso, Random Forest importance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Result:</strong> using all 121 features was slightly better than any 25-feature
+subset. But the best subset kept <strong>99.8% of the accuracy using only 20% of the
+features</strong>, and trained <strong>2.4× faster</strong>.</p>
+<h2 id="step-3-build-the-traditional-detectors">Step 3 — Build the traditional detectors</h2>
+<p><strong>A. Signature database.</strong> We turned every known attack into a "fingerprint" and
+stored 503 of them. A new connection is flagged if its fingerprint is in the list.</p>
+<p><strong>B. 12 hand-written rules.</strong> For example:</p>
+<pre><code>Rule R01 (SYN flood):
+   flag is S0/S1/S2/S3   AND   serror_rate &gt; 0.8   AND   count &gt;= 20
+</code></pre>
+<p>This says: <em>connection got no reply, the host is seeing lots of failed
+connections, and there was a burst of them.</em> That is a SYN flood.</p>
+<h2 id="step-4-build-the-ai-models">Step 4 — Build the AI models</h2>
+<p>5 machine learning models + 4 neural networks, all tuned with cross-validation.
+<strong>531 model fits in total.</strong></p>
+<h2 id="step-5-explain-the-ai-with-shap-and-lime">Step 5 — Explain the AI with SHAP and LIME</h2>
+<p>So a human can see <em>why</em> the model flagged something.</p>
+<h1 id="part-5-the-results-table">Part 5. The results table</h1>
+<p>All numbers measured on the official test file, which the models never saw
+during training.</p>
+<table>
+<thead>
+<tr>
+<th>Detector</th>
+<th>Type</th>
+<th>Accuracy</th>
+<th>F1</th>
+<th>Missed attacks (FNR)</th>
+<th>False alarms (FPR)</th>
+<th>New attacks caught</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Decision Tree</strong></td>
+<td>ML</td>
+<td><strong>0.8117</strong></td>
+<td><strong>0.8074</strong></td>
+<td>0.3068</td>
+<td>0.0317</td>
+<td>0.4360</td>
+</tr>
+<tr>
+<td><strong>Signature + Rules</strong></td>
+<td>Traditional</td>
+<td>0.7916</td>
+<td>0.7945</td>
+<td>0.2924</td>
+<td>0.0973</td>
+<td><strong>0.5747</strong></td>
+</tr>
+<tr>
+<td>KNN</td>
+<td>ML</td>
+<td>0.7940</td>
+<td>0.7864</td>
+<td>0.3340</td>
+<td>0.0369</td>
+<td>0.4827</td>
+</tr>
+<tr>
+<td>XGBoost</td>
+<td>ML</td>
+<td>0.7914</td>
+<td>0.7815</td>
+<td>0.3446</td>
+<td>0.0288</td>
+<td>0.3597</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>ML</td>
+<td>0.7881</td>
+<td>0.7770</td>
+<td>0.3515</td>
+<td><strong>0.0273</strong></td>
+<td>0.3496</td>
+</tr>
+<tr>
+<td>Rule-based only</td>
+<td>Traditional</td>
+<td>0.7791</td>
+<td>0.7652</td>
+<td>0.3680</td>
+<td>0.0265</td>
+<td>0.4536</td>
+</tr>
+<tr>
+<td>Logistic Regression</td>
+<td>ML</td>
+<td>0.7546</td>
+<td>0.7437</td>
+<td>0.3744</td>
+<td>0.0750</td>
+<td>0.4091</td>
+</tr>
+<tr>
+<td>Signature only</td>
+<td>Traditional</td>
+<td>0.7092</td>
+<td>0.6836</td>
+<td>0.4482</td>
+<td>0.0828</td>
+<td>0.1976</td>
+</tr>
+</tbody>
+</table>
+<p>PLACEHOLDER_DL_TABLE</p>
+<p><strong>How to read this:</strong> lower FNR = fewer attacks missed (good). Lower FPR = fewer
+false alarms (good). Higher "new attacks caught" = better against zero-days.</p>
+<h1 id="part-6-what-shap-showed-us">Part 6. What SHAP showed us</h1>
+<p><strong>SHAP</strong> answers: <em>which features pushed this decision, and by how much?</em></p>
+<h2 id="finding-a-the-ai-rediscovered-the-rules-by-itself">Finding A — the AI rediscovered the rules by itself</h2>
+<p>SHAP's top-10 most important features included <code>dst_host_rerror_rate</code>, <code>count</code>,
+<code>dst_host_diff_srv_rate</code> and <code>src_bytes</code>.</p>
+<p><strong>These are the same features our hand-written rules use.</strong> The model was never
+told about the rules. It found the same indicators on its own, from 125,973
+examples.</p>
+<p>This proves the model learned <strong>real attack behaviour</strong>, not random noise in the
+data.</p>
+<h2 id="finding-b-one-attack-was-missed-by-00004">Finding B — one attack was missed by 0.0004</h2>
+<p>An <code>mscan</code> attack scored <strong>0.4996</strong>. The cut-off is 0.5. It was missed by four
+ten-thousandths.</p>
+<p>SHAP showed why: a feature called <code>flag_RSTO</code> was <strong>8.9 standard deviations</strong>
+from normal, and it was pushing the score <em>towards</em> "normal". The model had
+learned from training that <code>RSTO</code> usually means safe. <code>mscan</code> uses it.</p>
+<p><strong>This is a specific, fixable bug that no accuracy number would ever show you.</strong></p>
+<h2 id="finding-c-lime-did-not-work-well-here">Finding C — LIME did not work well here</h2>
+<p>SHAP and LIME agreed on only 0–2 features per case.</p>
+<p><strong>Why:</strong> LIME creates fake nearby examples to test the model. With 84 of our 121
+columns being one-hot (almost always zero), LIME ends up producing useless
+statements like <em>"this connection was not to the AOL service"</em> — true of nearly
+every row.</p>
+<p><strong>Conclusion:</strong> for this kind of data, <strong>use SHAP, be careful with LIME.</strong> We
+reported this honestly instead of pretending they agreed.</p>
+<h1 id="part-7-likely-viva-questions-and-short-answers">Part 7. Likely viva questions and short answers</h1>
+<h3 id="q-why-did-you-choose-nsl-kdd-and-not-a-newer-dataset">Q: Why did you choose NSL-KDD and not a newer dataset?</h3>
+<p>Because it is the only common dataset where we could do all three things: write
+human-readable rules on it (its features have meaning), test against attacks the
+model never saw (the official split has 17 such types), and run the full
+experiment on a laptop. We know the traffic is from 1998 — we state that limitation
+in the report. Since all 12 detectors see identical data, the comparison is
+still fair.</p>
+<h3 id="q-why-is-your-accuracy-only-081-papers-report-99">Q: Why is your accuracy only 0.81? Papers report 99%.</h3>
+<p>Because those papers shuffle the train and test files together. That destroys
+the whole point of NSL-KDD — the test file is <em>designed</em> to contain 17 unseen
+attack types. <strong>Our models also score 0.99 in cross-validation.</strong> The 0.81 is the
+honest number against genuinely new attacks. Shuffling would have given me a
+prettier number and a meaningless result.</p>
+<h3 id="q-why-does-high-accuracy-not-matter-in-cybersecurity">Q: Why does high accuracy not matter in cybersecurity?</h3>
+<p>Two reasons. First, <strong>imbalance</strong>: U2R is 0.04% of the data, so a model that
+never predicts U2R is still 99.96% accurate and catches zero privilege
+escalations. Second, <strong>the two errors cost different amounts</strong>: a missed attack
+means an intruder is inside your network; a false alarm wastes an analyst's time.
+At 10 million connections a day, even a 0.5% false-alarm rate means <strong>50,000 false
+alerts per day</strong> — nobody can read those, so the system gets ignored.</p>
+<h3 id="q-what-is-the-difference-between-signature-based-and-rule-based-detection">Q: What is the difference between signature-based and rule-based detection?</h3>
+<p>A <strong>signature</strong> matches an exact pattern — like a fingerprint of a specific
+attack. A <strong>rule</strong> describes a behaviour — "more than 20 half-open connections in
+2 seconds". The rule generalises better because any new tool doing that behaviour
+gets caught. Our results prove it: rules caught <strong>45.4%</strong> of new attacks,
+signatures only <strong>19.8%</strong>.</p>
+<h3 id="q-how-did-you-make-sure-there-is-no-data-leakage">Q: How did you make sure there is no data leakage?</h3>
+<p>Four ways. The scaler is fitted on training data only. All feature selection is
+computed on training data only. All hyperparameters are chosen by
+cross-validation inside the training set. The test file is used <strong>exactly once
+per model</strong>, right at the end, after everything is frozen. We also dropped the
+<code>difficulty</code> column because it leaks how hard each row was.</p>
+<h3 id="q-why-did-you-use-the-official-split-instead-of-a-random-split">Q: Why did you use the official split instead of a random split?</h3>
+<p>Because the official split is the experiment. <code>KDDTest+</code> contains 17 attack types
+that are not in <code>KDDTrain+</code>. A random shuffle would spread those across both
+sides and we could no longer measure zero-day detection — which is the entire
+question of the project.</p>
+<h3 id="q-which-model-is-best">Q: Which model is best?</h3>
+<p>It depends on what you need, and that is one of our conclusions:</p>
+<ul>
+<li><strong>Best overall score:</strong> Decision Tree (F1 0.8074)</li>
+<li><strong>Best at new attacks:</strong> the traditional rules + signatures (57.5%)</li>
+<li><strong>Best ranking ability:</strong> XGBoost (ROC-AUC 0.9648)</li>
+<li><strong>Fewest false alarms:</strong> Random Forest (FPR 0.0273)</li>
+<li><strong>Best for a real deployment:</strong> all of them together — rules for rare and
+  known attacks, ML for volume, SHAP for explaining alerts.</li>
+</ul>
+<h3 id="q-xgboost-has-roc-auc-09648-but-f1-only-07815-explain-that">Q: XGBoost has ROC-AUC 0.9648 but F1 only 0.7815. Explain that.</h3>
+<p>ROC-AUC measures whether the model <strong>ranks</strong> attacks above normal traffic — and
+0.96 says it does that very well. F1 measures performance at one fixed cut-off
+(0.5). So the information is in the model, but the <strong>threshold is in the wrong
+place</strong> for the test distribution. Moving the threshold would recover a lot of
+performance. That is our top recommendation for future work.</p>
+<h3 id="q-why-didnt-you-use-svm">Q: Why didn't you use SVM?</h3>
+<p>We did — but we measured it instead of just running it. Kernel SVM training is
+O(n²). We timed it: <strong>8× more data cost 48× more training time</strong>, and accuracy
+stayed flat at 0.78. Extrapolating, a grid search on the full dataset would take
+about 5 hours versus 144 seconds for XGBoost. So excluding it from the main
+comparison is a measured finding about scalability, not laziness.</p>
+<h3 id="q-what-would-you-do-differently-whats-next">Q: What would you do differently / what's next?</h3>
+<p>Four things: (1) tune the decision threshold instead of leaving it at 0.5; (2)
+validate on <strong>held-out attack families</strong> rather than random folds, so the
+validation set actually resembles the deployment problem; (3) use the
+autoencoder's anomaly score together with the supervised models, since it is the
+only one that needs no attack labels; (4) test against adversarial evasion, which
+we discuss but did not implement.</p>
+<h3 id="q-is-ai-better-than-traditional-detection">Q: Is AI better than traditional detection?</h3>
+<p><strong>Neither replaces the other, and our numbers show why.</strong> AI is better at volume,
+at adapting without hand-written rules, and at finding patterns across 121
+features no human could tune. Traditional rules are better at rare attacks,
+better on brand-new attacks, instantly explainable, and essentially free to run.
+The right answer is to layer them.</p>
+<h1 id="part-8-word-meanings">Part 8. Word meanings</h1>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Plain English</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>True Positive (TP)</strong></td>
+<td>An attack, correctly flagged</td>
+</tr>
+<tr>
+<td><strong>False Positive (FP)</strong></td>
+<td>Normal traffic, wrongly flagged — a false alarm</td>
+</tr>
+<tr>
+<td><strong>False Negative (FN)</strong></td>
+<td>An attack that was missed — the dangerous one</td>
+</tr>
+<tr>
+<td><strong>Precision</strong></td>
+<td>Of the alerts raised, how many were real attacks</td>
+</tr>
+<tr>
+<td><strong>Recall</strong></td>
+<td>Of the attacks that existed, how many were caught</td>
+</tr>
+<tr>
+<td><strong>F1</strong></td>
+<td>One number balancing precision and recall</td>
+</tr>
+<tr>
+<td><strong>FPR</strong></td>
+<td>What fraction of normal traffic was wrongly flagged</td>
+</tr>
+<tr>
+<td><strong>FNR</strong></td>
+<td>What fraction of attacks were missed</td>
+</tr>
+<tr>
+<td><strong>ROC-AUC</strong></td>
+<td>How well the model <em>ranks</em> attacks above normal traffic</td>
+</tr>
+<tr>
+<td><strong>Cross-validation</strong></td>
+<td>Split training data into k parts, train on k−1, test on 1, repeat</td>
+</tr>
+<tr>
+<td><strong>Overfitting</strong></td>
+<td>Learning the training data so exactly that new data fails</td>
+</tr>
+<tr>
+<td><strong>Class imbalance</strong></td>
+<td>One class is far rarer than another (U2R is 0.04%)</td>
+</tr>
+<tr>
+<td><strong>One-hot encoding</strong></td>
+<td>Turning "service = http" into 70 yes/no columns</td>
+</tr>
+<tr>
+<td><strong>Data leakage</strong></td>
+<td>Accidentally letting test information into training</td>
+</tr>
+<tr>
+<td><strong>SHAP</strong></td>
+<td>Shows how much each feature pushed a prediction, and in which direction</td>
+</tr>
+<tr>
+<td><strong>LIME</strong></td>
+<td>Explains one prediction by fitting a simple model nearby</td>
+</tr>
+<tr>
+<td><strong>Zero-day</strong></td>
+<td>An attack nobody has seen or written a signature for yet</td>
+</tr>
+<tr>
+<td><strong>Autoencoder</strong></td>
+<td>A network that learns to rebuild normal data; big rebuild error = something odd</td>
+</tr>
+</tbody>
+</table>
+<h1 id="part-9-if-they-ask-to-see-the-code">Part 9. If they ask to see the code</h1>
+<table>
+<thead>
+<tr>
+<th>Ask</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Show me your preprocessing"</td>
+<td><code>src/common.py</code> → <code>preprocess()</code></td>
+</tr>
+<tr>
+<td>"Show me feature selection"</td>
+<td><code>src/s02_feature_selection.py</code></td>
+</tr>
+<tr>
+<td>"Show me your ML models"</td>
+<td><code>src/s03_ml_models.py</code></td>
+</tr>
+<tr>
+<td>"Show me the neural networks"</td>
+<td><code>src/s04_dl_models.py</code></td>
+</tr>
+<tr>
+<td>"Show me your rules"</td>
+<td><code>src/s05_baseline_rules.py</code> → the <code>RULES</code> list</td>
+</tr>
+<tr>
+<td>"Show me SHAP"</td>
+<td><code>src/s06_xai.py</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>The two lines that prove there is no leakage:</strong></p>
+<pre><code class="language-python">scaler = StandardScaler().fit(Xtr_v)     # fitted on TRAIN only
+Xtr_v, Xte_v = scaler.transform(Xtr_v), scaler.transform(Xte_v)
+</code></pre>
+<p><strong>The rule they are most likely to ask about:</strong></p>
+<pre><code class="language-python">(&quot;R01-syn-flood&quot;,
+ lambda d: d.flag.isin([&quot;S0&quot;,&quot;S1&quot;,&quot;S2&quot;,&quot;S3&quot;]) &amp; (d.serror_rate &gt; 0.8)
+           &amp; (d[&quot;count&quot;] &gt;= 20)),
+</code></pre>
+<hr />
+<div class="keyfinding">
+<p><strong>If you remember nothing else:</strong> the models scored 0.99 in cross-validation and
+0.78 on attacks they had never seen. Twelve hand-written rules beat them on those
+new attacks. SHAP showed the models had learned the same indicators the rules
+use — they just could not stretch them to cover anything new.</p>
+</div></body></html>
